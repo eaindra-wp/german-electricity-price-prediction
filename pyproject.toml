@@ -1,0 +1,20 @@
+[project]
+name = "german-electricity-high-price-prediction"
+version = "0.1.0"
+description = "Predicts German/Luxembourg day-ahead electricity prices exceeding €150/MWh (ML Zoomcamp Capstone 1)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.1.0",
+    "duckdb>=2.0.0",
+    "fastapi>=0.162.0",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.1.0",
+    "pyarrow>=26.0.0",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "seaborn>=0.13.2",
+    "uvicorn>=0.54.0",
+]
