@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import pyarrow.parquet as pq
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from features import build_quarter_hour_series
 from predict import load_artifact, predict_day
@@ -64,7 +64,11 @@ app = FastAPI(
 
 
 class PredictionRequest(BaseModel):
-    target_date: date
+    target_date: date = Field(
+        default=date(2025, 6, 15),
+        description="UTC delivery date within the 2022–2025 historical dataset (YYYY-MM-DD).",
+        examples=["2025-06-15"],
+    )
 
 
 @app.get("/")
