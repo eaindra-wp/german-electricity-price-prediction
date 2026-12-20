@@ -43,6 +43,20 @@ curl -X POST http://127.0.0.1:8000/predict \
 
 Expected output: **96 timestamped probabilities and high-price classifications**.
 
+## Live deployment (Render)
+
+- **API base URL:** <https://german-electricity-price-prediction.onrender.com>
+- **Swagger UI:** <https://german-electricity-price-prediction.onrender.com/docs>
+- **Health check:** <https://german-electricity-price-prediction.onrender.com/health>
+
+```bash
+curl -X POST https://german-electricity-price-prediction.onrender.com/predict \
+  -H 'Content-Type: application/json' \
+  -d '{"target_date":"2025-06-15"}'
+```
+
+> Note: Hosted on Render's free tier, so the first request after 15 minutes of inactivity may take ~30–60 seconds while the container wakes up.
+
 ## Results
 
 Training generated **129,216 labeled intervals** across **1,346 eligible UTC days** (103 days skipped for historical inputs, 12 for missing targets).
