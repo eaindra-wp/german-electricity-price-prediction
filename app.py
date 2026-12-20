@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
 from datetime import date
+import gc
 from pathlib import Path
 
-import joblib
 import pandas as pd
+import pyarrow.parquet as pq
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -13,6 +14,7 @@ from predict import load_artifact, predict_day
 
 DATA_PATH = Path("data/germany_prices.parquet")
 MODEL_PATH = Path("models/day_ahead_high_price_model.joblib")
+PARQUET_COLUMNS = ("timestamp_utc", "price", "resolution", "revision_number")
 
 
 def _load_resources(target_app: FastAPI) -> tuple[pd.DataFrame, dict]:
@@ -26,8 +28,12 @@ def _load_resources(target_app: FastAPI) -> tuple[pd.DataFrame, dict]:
                 status_code=503,
                 detail="Historical price dataset not found",
             )
-        raw = pd.read_parquet(DATA_PATH)
+        available = set(pq.read_schema(DATA_PATH).names)
+        cols = [c for c in PARQUET_COLUMNS if c in available]
+        raw = pd.read_parquet(DATA_PATH, columns=cols)
         prices = build_quarter_hour_series(raw)
+        del raw
+        gc.collect()
         target_app.state.prices = prices
 
     if artifact is None:
